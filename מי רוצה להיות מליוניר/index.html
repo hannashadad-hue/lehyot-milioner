@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>מי רוצה להיות אלוף החיות?</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="filters.css">
+</head>
+<body>
+  <main class="game-shell" aria-live="polite">
+    <img src="assets/images/background.png" class="bg-image" alt="" onerror="this.style.display='none'">
+    <div class="stage-lights" aria-hidden="true">
+      <i class="beam beam-one"></i><i class="beam beam-two"></i>
+      <i class="beam beam-three"></i><i class="beam beam-four"></i>
+      <div class="light-bulbs"></div>
+    </div>
+    <section id="startScreen" class="screen start-screen active">
+      <button id="soundToggle" class="icon-btn sound" aria-label="הפעלת או השתקת צלילים">🔊</button>
+      <div class="hero-copy">
+        <span class="eyebrow">יוצרת המשחק: hanna shaddad</span>
+        <h1>מי רוצה להיות<br><em>אלוף החיות?</em></h1>
+        <p>עונים, מטפסים בסולם וזוכים בגביע הנוצץ!</p>
+        <label class="name-label" for="playerName">איך קוראים לך?</label>
+        <input id="playerName" maxlength="18" autocomplete="off" placeholder="הקלידו שם" aria-label="שם השחקן">
+        <div class="filters" aria-label="סינון שאלות">
+          <label>סיפור<select id="storyFilter" aria-label="בחירת סיפור"></select></label>
+          <label>רמה<select id="levelFilter" aria-label="בחירת רמה"></select></label>
+        </div>
+        <p id="filterCount" class="filter-count"></p>
+        <button id="startBtn" class="primary">מתחילים לשחק! <span>◀</span></button>
+        <button id="howBtn" class="text-btn">איך משחקים?</button>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="screen quiz-screen">
+      <header class="topbar">
+        <button id="homeBtn" class="icon-btn" aria-label="חזרה למסך הבית">⌂</button>
+        <div class="player-chip"><span>👤</span><b id="playerDisplay">אלוף</b></div>
+        <div class="progress-wrap"><span id="progressText">שאלה 1 מתוך 10</span><div class="progress"><i id="progressBar"></i></div></div>
+        <button id="quizSound" class="icon-btn" aria-label="הפעלת או השתקת צלילים">🔊</button>
+      </header>
+      <div class="quiz-body">
+        <aside class="ladder-panel"><h2>סולם האלופים</h2><div id="ladder" class="ladder"></div></aside>
+        <section class="question-panel">
+          <div class="story-row"><span id="storyBadge">מקור: סיפור</span><span id="levelBadge">קל</span></div>
+          <div class="question-card">
+            <span id="kindBadge" class="kind">חשיבה</span>
+            <button id="speakBtn" class="speak" aria-label="הקראת השאלה והתשובות">🔈</button>
+            <h2 id="questionText"></h2>
+            <div id="answers" class="answers"></div>
+          </div>
+          <div class="lifelines" aria-label="עזרות">
+            <button id="fiftyBtn"><b>50:50</b><small>חצי חצי</small></button>
+            <button id="audienceBtn"><b>👥 שאל את החברים</b><small>הצבעת הקהל</small></button>
+            <button id="switchBtn"><b>🔄 החלפה</b><small>שאלה אחרת</small></button>
+          </div>
+          <div id="hintBox" class="hint-box"></div>
+          <button id="lockBtn" class="primary lock" disabled>זה הניחוש שלי!</button>
+          <div id="feedback" class="feedback"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="endScreen" class="screen end-screen">
+      <div id="trophyEmoji" class="trophy">🏆</div>
+      <img src="assets/images/trophy.png" class="trophy-img" alt="גביע" onerror="this.style.display='none'">
+      <h1 id="endTitle">כל הכבוד!</h1>
+      <p id="endMessage"></p>
+      <div class="score-card"><span>התוצאה שלך</span><b id="finalScore">0/10</b></div>
+      <div id="endStars" class="stars">⭐⭐⭐</div>
+      <button id="againBtn" class="primary">משחק חדש</button>
+      <button id="backBtn" class="text-btn">חזרה למסך הראשי</button>
+    </section>
+
+    <dialog id="howDialog"><button id="closeHow" aria-label="סגירה">×</button><h2>איך משחקים?</h2><p>השאלה והתשובות מוקראות אוטומטית, ואפשר ללחוץ על הרמקול כדי לשמוע שוב. בחרו תשובה ולחצו על “זה הניחוש שלי”. בתשובה שגויה אפשר להתחיל מחדש. שלוש העזרות זמינות פעם אחת: 50:50, שאל את החברים והחלפת שאלה.</p></dialog>
+    <div id="confetti" aria-hidden="true"></div>
+  </main>
+  <audio id="bgMusic" src="assets/sounds/bg-music.mp3" loop></audio>
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
